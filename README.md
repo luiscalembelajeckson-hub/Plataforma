@@ -1,4 +1,4 @@
-# 🚀 MoneyAO — Plataforma de Investimentos
+# 🚀 MoneyAO — Plataforma de Investimentoss
 
 > "Invista com inteligência. Cresça com segurança."
 
