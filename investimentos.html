@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyAO — Investimentos</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', -apple-system, sans-serif; 
+            background-color: #0D1117; 
+            color: #E6EDF3; 
+            padding: 20px; 
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .back-link { color: #58A6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: inline-block; margin-bottom: 20px; }
+        .back-link:hover { text-decoration: underline; }
+        
+        h2 { color: #3FB950; margin-bottom: 10px; font-size: 24px; }
+        .subtitle { color: #8B949E; font-size: 14px; margin-bottom: 25px; line-height: 1.5; }
+        
+        .table-responsive { width: 100%; overflow-x: auto; border: 1px solid #30363D; border-radius: 8px; background: #161B22; margin-bottom: 35px; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #30363D; font-size: 14px; }
+        th { background: #21262D; color: #8B949E; font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+        td b { color: #FFF; }
+        
+        .btn-invest { 
+            background: #238636; 
+            border: none; 
+            color: white; 
+            padding: 8px 16px; 
+            font-weight: bold; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            text-decoration: none; 
+            display: inline-block; 
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .btn-invest:hover { background: #2ea043; }
+        
+        .fundo-box { 
+            background: #1F242C; 
+            border: 1px solid #D4AF37; 
+            border-radius: 8px; 
+            padding: 25px; 
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.05);
+        }
+        .fundo-box h3 { color: #D4AF37; margin-bottom: 10px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+        .fundo-box p { color: #8B949E; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+        .btn-fundo { background: #D4AF37; color: #0D1117; }
+        .btn-fundo:hover { background: #f1c40f; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="dashboard.html" class="back-link">← Voltar ao Painel</a>
+    
+    <h2>Produtos AO — Rendimento Diário</h2>
+    <p class="subtitle">Escolha um dos motores de investimento abaixo. O retorno diário inicia 24h após a validação manual do comprovativo. Existe um limite estrito de até 5 unidades por plano.</p>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Aporte (Preço)</th>
+                    <th>Receita Diária</th>
+                    <th>30 Dias</th>
+                    <th>365 Dias</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><b>AO1</b></td><td>8.000 Kz</td><td style="color:#3FB950; font-weight:600;">+600 Kz</td><td>18.000 Kz</td><td>219.000 Kz</td><td><a href="depositos.html" class="btn-invest">Investir</a></td></tr>
+                <tr><td><b>AO2</b></td><td>20.000 Kz</td><td style="color:#3FB950; font-weight:600;">+2.000 Kz</td><td>60.000 Kz</td><td>730.000 Kz</td><td><a href="depositos.html" class="btn-invest">Investir</a></td></tr>
+                <tr><td><b>AO3</b></td><td>55.000 Kz</td><td style="color:#3FB950; font-weight:600;">+4.300 Kz</td><td>129.000 Kz</td><td>1.569.500 Kz</td><td><a href="depositos.html" class="btn-invest">Investir</a></td></tr>
+                <tr><td><b>AO4</b></td><td>150.000 Kz</td><td style="color:#3FB950; font-weight:600;">+11.000 Kz</td><td>330.000 Kz</td><td>4.015.000 Kz</td><td><a href="depositos.html" class="btn-invest">Investir</a></td></tr>
+                <tr><td><b>AO5</b></td><td>300.000 Kz</td><td style="color:#3FB950; font-weight:600;">+24.000 Kz</td><td>720.000 Kz</td><td>8.760.000 Kz</td><td><a href="depositos.html" class="btn-invest">Investir</a></td></tr>
+                <tr><td><b>AO6</b></td><td>500.000 Kz</td><td style="color:#3FB950; font-weight:600;">+50.000 Kz</td><td>1.500.000 Kz</td><td>18.250.000 Kz</td><td><a href="depositos.html" class="btn-invest">Investir</a></td></tr>
+                <tr><td><b>AO7</b></td><td>1.000.000 Kz</td><td style="color:#3FB950; font-weight:600;">+100.000 Kz</td><td>3.000.000 Kz</td><td>36.500.000 Kz</td><td><a href="depositos.html" class="btn-invest">Investir</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="fundo-box">
+        <h3>💼 Fundos de Investimento a Longo Prazo (90 Dias)</h3>
+        <p>Esta modalidade opera sob um prazo fixo estrito de <b>3 meses (90 dias)</b> com capital totalmente trancado pelo sistema, impossibilitando saques antecipados. Os lucros de alta performance são calculados diariamente em background e liberados de forma unificada (Aporte Inicial + Lucros Acumulados) automaticamente no 90º dia de maturação.</p>
+        <a href="depositos.html" class="btn-invest btn-fundo">Adquirir Plano de Fundo</a>
+    </div>
+</div>
+</body>
+</html>
