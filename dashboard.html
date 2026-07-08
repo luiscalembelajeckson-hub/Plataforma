@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyAO — Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', -apple-system, sans-serif; 
+            background-color: #0D1117; 
+            color: #E6EDF3; 
+            padding: 20px;
+        }
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1000px; 
+            margin: 0 auto 25px; 
+            border-bottom: 1px solid #30363D; 
+            padding-bottom: 15px; 
+        }
+        .logo { font-size: 24px; font-weight: bold; color: #3FB950; letter-spacing: 0.5px; }
+        .user-id { color: #8B949E; font-size: 14px; font-weight: 600; }
+        
+        .grid-cards { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+            max-width: 1000px; 
+            margin: 0 auto 30px; 
+        }
+        .card { 
+            background: #161B22; 
+            border: 1px solid #30363D; 
+            padding: 22px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .card h3 { margin: 0; color: #8B949E; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card .value { font-size: 32px; font-weight: bold; margin-top: 12px; color: #3FB950; }
+        
+        .nav-buttons { 
+            display: flex; 
+            gap: 15px; 
+            max-width: 1000px; 
+            margin: 0 auto 35px; 
+            flex-wrap: wrap; 
+        }
+        .btn-nav { 
+            flex: 1; 
+            min-width: 160px; 
+            padding: 16px; 
+            text-align: center; 
+            background: #21262D; 
+            border: 1px solid #30363D; 
+            color: white; 
+            border-radius: 8px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 15px;
+            cursor: pointer; 
+            transition: all 0.2s;
+        }
+        .btn-nav:hover { background: #30363D; border-color: #8B949E; }
+        
+        .community-box { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: rgba(35, 134, 54, 0.08); 
+            border-left: 4px solid #238636; 
+            padding: 22px; 
+            border-radius: 6px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            gap: 20px; 
+        }
+        .community-text h4 { margin: 0; font-size: 17px; color: #FFF; }
+        .community-text p { margin: 6px 0 0; font-size: 13px; color: #8B949E; }
+        .com-buttons { display: flex; gap: 12px; }
+        .com-btn { 
+            padding: 12px 20px; 
+            border-radius: 6px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            color: white; 
+            font-size: 14px;
+            display: inline-block;
+        }
+        .whatsapp { background: #25D366; }
+        .whatsapp:hover { background: #20ba5a; }
+        .telegram { background: #0088cc; }
+        .telegram:hover { background: #0077b3; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">MoneyAO</div>
+    <div id="displayUserId" class="user-id">ID: ---</div>
+</div>
+
+<!-- Grid de Balanço Financeiro -->
+<div class="grid-cards">
+    <div class="card">
+        <h3>Saldo Disponível</h3>
+        <div class="value" id="valSaldo">0 Kz</div>
+    </div>
+    <div class="card">
+        <h3>Lucros Diários</h3>
+        <div class="value" id="valLucros" style="color: #58A6FF;">0 Kz</div>
+    </div>
+    <div class="card">
+        <h3>Total Investido</h3>
+        <div class="value" id="valInvestido" style="color: #D4AF37;">0 Kz</div>
+    </div>
+</div>
+
+<!-- Menu de Navegação Rápida -->
+<div class="nav-buttons">
+    <a href="investimentos.html" class="btn-nav" style="background:#238636; border-color: #238636;">🚀 Investir Agora</a>
+    <a href="depositos.html" class="btn-nav">💳 Fazer Depósito</a>
+    <a href="#" class="btn-nav" onclick="alert('Funcionalidade de Saque disponível de Segunda a Sexta, das 10h às 16h.')">💸 Fazer Saque</a>
+</div>
+
+<!-- Bloco de Comunidades Oficiais -->
+<div class="community-box">
+    <div class="community-text">
+        <h4>Junte-se à nossa Comunidade Oficial!</h4>
+        <p>Acompanhe atualizações em tempo real e fale diretamente com o nosso suporte.</p>
+    </div>
+    <div class="com-buttons">
+        <a href="#" class="com-btn whatsapp" target="_blank">Grupo WhatsApp</a>
+        <a href="https://t.me/GerenteMoneyAO" class="com-btn telegram" target="_blank">Canal Telegram</a>
+    </div>
+</div>
+
+<script>
+    // Resgata as variáveis guardadas temporariamente no navegador
+    const userId = localStorage.getItem('moneyao_user_id') || '---';
+    const saldo = localStorage.getItem('moneyao_saldo') || '0';
+    const lucros = localStorage.getItem('moneyao_lucros') || '0';
+    const investido = localStorage.getItem('moneyao_investido') || '0';
+
+    // Injeta os dados dinamicamente no ecrã
+    document.getElementById('displayUserId').innerText = "ID: " + userId;
+    document.getElementById('valSaldo').innerText = parseFloat(saldo).toLocaleString('pt-AO') + " Kz";
+    document.getElementById('valLucros').innerText = parseFloat(lucros).toLocaleString('pt-AO') + " Kz";
+    document.getElementById('valInvestido').innerText = parseFloat(investido).toLocaleString('pt-AO') + " Kz";
+</script>
+</body>
+</html>
