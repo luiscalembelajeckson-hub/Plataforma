@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyAO — Efetuar Depósito</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', -apple-system, sans-serif; 
+            background-color: #0D1117; 
+            color: #E6EDF3; 
+            padding: 20px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container { 
+            width: 100%; 
+            max-width: 600px; 
+            background-color: #161B22; 
+            border: 1px solid #30363D; 
+            border-radius: 12px; 
+            padding: 25px; 
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5); 
+        }
+        .back-btn { color: #58A6FF; text-decoration: none; font-size: 14px; font-weight: 600; display: inline-block; margin-bottom: 15px; }
+        .back-btn:hover { text-decoration: underline; }
+        
+        h2 { text-align: center; color: #3FB950; margin-bottom: 15px; font-size: 22px; }
+        .instructions { color: #8B949E; font-size: 14px; text-align: center; margin-bottom: 25px; line-height: 1.5; }
+        
+        .bank-card { 
+            background-color: #1F242C; 
+            border: 1px solid #30363D; 
+            border-radius: 8px; 
+            padding: 16px; 
+            margin-bottom: 15px; 
+        }
+        .bank-name { font-weight: bold; color: #58A6FF; margin-bottom: 6px; font-size: 15px; }
+        .bank-holder { font-size: 13px; color: #C9D1D9; }
+        .iban { 
+            background: #0D1117; 
+            padding: 10px; 
+            border-radius: 4px; 
+            font-family: monospace; 
+            font-size: 13px; 
+            word-break: break-all; 
+            margin-top: 8px; 
+            border: 1px solid #21262D;
+            color: #E6EDF3;
+        }
+        
+        .upload-section { 
+            border: 2px dashed #238636; 
+            padding: 20px; 
+            text-align: center; 
+            border-radius: 8px; 
+            background: rgba(35, 134, 54, 0.02); 
+            margin-top: 25px; 
+        }
+        .select-input, .file-input {
+            width: 100%;
+            padding: 10px;
+            background: #0D1117;
+            color: white;
+            border: 1px solid #30363D;
+            border-radius: 6px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+        
+        .btn-submit { 
+            background-color: #238636; 
+            color: white; 
+            border: none; 
+            width: 100%; 
+            padding: 14px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            margin-top: 10px; 
+            transition: background 0.2s;
+        }
+        .btn-submit:hover { background-color: #2ea043; }
+        
+        .success-tab { 
+            display: none; 
+            text-align: center; 
+            padding: 35px 15px; 
+        }
+        .success-icon { font-size: 54px; color: #3FB950; margin-bottom: 15px; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="formContainer">
+        <a href="dashboard.html" class="back-btn">← Voltar</a>
+        <h2>Efetuar Depósito</h2>
+        <p class="instructions">Transfira o valor do plano desejado para uma das contas oficiais listadas abaixo e anexe o respetivo comprovativo bancário para ativação.</p>
+        
+        <div class="bank-card">
+            <div class="bank-name">BANCO BAI (Kwanza)</div>
+            <div class="bank-holder">Titular: ANTÓNIO ARMANDO FERNANDO FRANCISCO</div>
+            <div class="

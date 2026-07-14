@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyAO — Criar Conta</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', -apple-system, sans-serif; 
+            background-color: #0D1117; 
+            color: #E6EDF3; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .register-container { 
+            width: 100%; 
+            max-width: 400px; 
+            background: #161B22; 
+            border: 1px solid #30363D; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5); 
+        }
+        .logo-area { text-align: center; margin-bottom: 25px; }
+        .logo-area h1 { color: #3FB950; font-size: 28px; letter-spacing: 1px; }
+        .logo-area p { color: #8B949E; font-size: 13px; margin-top: 5px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #C9D1D9; }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            background: #0D1117; 
+            border: 1px solid #30363D; 
+            border-radius: 6px; 
+            color: #FFF; 
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: #238636; }
+        .btn-submit { 
+            width: 100%; 
+            padding: 14px; 
+            background: #238636; 
+            border: none; 
+            color: white; 
+            font-weight: bold; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            margin-top: 10px; 
+            font-size: 16px; 
+        }
+        .btn-submit:hover { background: #2ea043; }
+        .error-message { 
+            background: rgba(248, 81, 73, 0.1); 
+            border: 1px solid #f85149; 
+            color: #f85149; 
+            padding: 10px; 
+            border-radius: 6px; 
+            font-size: 13px; 
+            margin-bottom: 15px; 
+            text-align: center; 
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <div class="logo-area">
+        <h1>MoneyAO</h1>
+        <p>Invista com inteligência. Cresça com segurança.</p>
+    </div>
+    
+    <div id="errorBox" class="error-message"></div>
+
+    <div class="form-group">
+        <label for="phone">Número de Telefone (ID Único)</label>
+        <input type="tel" id="phone" placeholder="Ex: 9XXXXXXXX" autocomplete="off">
+    </div>
+
+    <div class="form-group">
+        <label for="password">Senha</label>
+        <input type="password" id="password" placeholder="Crie uma senha forte">
+    </div>
+
+    <div class="form-group">
+        <label for="confirmPassword">Confirmar Senha</label>
+        <input type="password" id="confirmPassword" placeholder="Repita a senha anterior">
+    </div>
+
+    <div class="form-group">
+        <label for="inviteCode">Código de Convite (Obrigatório)</label>
+        <input type="text" id="inviteCode" placeholder="Insira o código de indicação">
+    </div>
+
+    <button class="btn-submit" onclick="executarCadastro()">Criar Minha Conta</button>
+</div>
+
+<script>
+    function executarCadastro() {
+        const phone = document.getElementById('phone').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const inviteCode = document.getElementById('inviteCode').value.trim();
+        const errorBox = document.getElementById('errorBox');
+
+        // Reset visual do erro
+        errorBox.style.display = "none";
+
+        // Validação de campos vazios
+        if (!phone || !password || !confirmPassword || !inviteCode) {
+            errorBox.innerText = "Erro: Todos os campos sem exceção são obrigatórios.";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        // Validação de correspondência de senha
+        if (password !== confirmPassword) {
+            errorBox.innerText = "Erro: As senhas introduzidas não coincidem.";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        // Salva os dados de simulação no armazenamento do dispositivo (localStorage)
+        localStorage.setItem('moneyao_user_id', phone);
+        localStorage.setItem('moneyao_saldo', '0');
+        localStorage.setItem('moneyao_lucros', '0');
+        localStorage.setItem('moneyao_investido', '0');
+
+        // Avança imediatamente para o Dashboard principal
+        window.location.href = 'dashboard.html';
+    }
+</script>
+</body>
+</html>
